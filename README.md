@@ -16,8 +16,8 @@ that brings them to Horizon.
   flag textures, glow, wireframe, fades, speed and angle-of-attack effects, wind, splines, and the
   twelve built-in presets.
 - With the mod on the server too, each player's trail looks to everyone as they set it, within the
-  limits each player sets for others' trails. Game rules `elytratrails:enable_trails` and
-  `elytratrails:enable_twirls` turn that off on a server.
+  limits each player sets for others' trails. Game rules `elytra_contrails:enable_trails` and
+  `elytra_contrails:enable_twirls` turn that off on a server.
 - **Twirls**: set the keys on Options > Controls > Elytra Contrails (unbound at first). A twirl
   rolls your flight with an ease of your choice; other players with the mod see your trail spiral.
   The camera can roll with it.

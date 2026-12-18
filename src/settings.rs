@@ -2,7 +2,7 @@
 // A port to Horizon of Elytra Contrails by dbrighthd (https://github.com/dbrighthd/elytratrails).
 
 //! The mod's page on Options > Mods: the original's config screen as Horizon settings. Labels
-//! are translation keys, the English words themselves; `assets/elytratrails/lang/ru_ru.json`
+//! are translation keys, the English words themselves; `assets/elytra_contrails/lang/ru_ru.json`
 //! translates them. "Your Trail" settings have plain keys, "Other's Trails" the same with `o_`.
 
 use crate::config::{BOOL_FIELDS, NUM_FIELDS, TEXTURES, TrailConfig};
@@ -11,7 +11,7 @@ use crate::trail::Global;
 use crate::twirl::{EASES, Ease, TwirlSetup, axis_of_setting};
 use mod_api::*;
 
-pub const MOD_ID: &str = "elytratrails";
+pub const MOD_ID: &str = "elytra_contrails";
 
 /// The particles the "Particle" setting offers (the original takes any particle by its id).
 pub const PARTICLES: &[&str] = &[

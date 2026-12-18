@@ -1,6 +1,6 @@
-id = "elytratrails"
+id = "elytra_contrails"
 name = "Elytra Contrails"
-version = "0.1.0"
+version = "0.1.1"
 description = "Contrails from your elytra's wingtips, shaped and coloured as you like, seen by other players when the server has the mod too. Twirl in flight with your own keys. A Horizon port of Elytra Contrails by dbrighthd."
 authors = ["OrangeRosee"]
 credits = "Elytra Contrails by dbrighthd: trail mechanics, presets, trail textures and twirls (MPL-2.0)"

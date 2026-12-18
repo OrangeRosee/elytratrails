@@ -145,8 +145,8 @@ impl Hooks for ElytraTrails {
         let particles = settings::PARTICLES.iter().map(|p| r.particle_key(p)).collect();
         let _ = self.shared.particles.set(particles);
         let _ = r.game_rule_category("rules");
-        let trails = r.game_rule_bool("enable_trails", "elytratrails:rules", true).ok();
-        let twirls = r.game_rule_bool("enable_twirls", "elytratrails:rules", true).ok();
+        let trails = r.game_rule_bool("enable_trails", "elytra_contrails:rules", true).ok();
+        let twirls = r.game_rule_bool("enable_twirls", "elytra_contrails:rules", true).ok();
         let _ = self.shared.rules.set((trails, twirls));
         {
             let mut payloads = r.payload_handlers();
@@ -155,23 +155,23 @@ impl Hooks for ElytraTrails {
 
             let s = Arc::clone(&self.shared);
             let _ = net.config_up.set(view.play_to_server_typed::<ConfigUp>(
-                PayloadId("elytratrails:config_up".into()),
+                PayloadId("elytra_contrails:config_up".into()),
                 move |payload, cx| server::on_config(&s, payload, cx),
             ));
             let s = Arc::clone(&self.shared);
             let _ = net.get_all.set(view.play_to_server_typed::<GetAll>(
-                PayloadId("elytratrails:get_all".into()),
+                PayloadId("elytra_contrails:get_all".into()),
                 move |_payload, cx| server::on_get_all(&s, cx),
             ));
             let s = Arc::clone(&self.shared);
             let _ = net.twirl_up.set(view.play_to_server_typed::<TwirlUp>(
-                PayloadId("elytratrails:twirl_up".into()),
+                PayloadId("elytra_contrails:twirl_up".into()),
                 move |payload, cx| server::on_twirl(&s, payload, cx),
             ));
 
             let s = Arc::clone(&self.shared);
             let _ = net.config_down.set(view.play_to_client_typed::<ConfigDown>(
-                PayloadId("elytratrails:config_down".into()),
+                PayloadId("elytra_contrails:config_down".into()),
                 move |payload, _cx| {
                     s.client().on_config(payload.entity.0 as u32, &payload.config);
                     Ok(())
@@ -179,7 +179,7 @@ impl Hooks for ElytraTrails {
             ));
             let s = Arc::clone(&self.shared);
             let _ = net.forget.set(view.play_to_client_typed::<Forget>(
-                PayloadId("elytratrails:forget".into()),
+                PayloadId("elytra_contrails:forget".into()),
                 move |payload, _cx| {
                     s.client().on_forget(payload.entity.0 as u32);
                     Ok(())
@@ -187,7 +187,7 @@ impl Hooks for ElytraTrails {
             ));
             let s = Arc::clone(&self.shared);
             let _ = net.status.set(view.play_to_client_typed::<TrailsStatus>(
-                PayloadId("elytratrails:status".into()),
+                PayloadId("elytra_contrails:status".into()),
                 move |payload, _cx| {
                     s.client().on_status(payload.enabled);
                     Ok(())
@@ -195,7 +195,7 @@ impl Hooks for ElytraTrails {
             ));
             let s = Arc::clone(&self.shared);
             let _ = net.twirl_down.set(view.play_to_client_typed::<TwirlDown>(
-                PayloadId("elytratrails:twirl_down".into()),
+                PayloadId("elytra_contrails:twirl_down".into()),
                 move |payload, _cx| {
                     s.client().on_twirl(payload.entity.0 as u32, payload.twirl.to_twirl());
                     Ok(())

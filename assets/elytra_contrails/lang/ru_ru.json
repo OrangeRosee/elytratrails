@@ -289,8 +289,8 @@
   "Other's Right Trail Alpha": "Чужие: непрозрачность правого следа",
   "Other's Trail Texture": "Чужие: текстура следа",
   "Other's Right Trail Texture": "Чужие: текстура правого следа",
-  "elytratrails.toggled": "Elytra Contrails: %s",
-  "gamerule.elytratrails:enable_trails": "Следы элитр у других игроков",
-  "gamerule.elytratrails:enable_twirls": "Вращения игроков в полёте",
-  "gamerule.category.elytratrails:rules": "Elytra Contrails"
+  "elytra_contrails.toggled": "Elytra Contrails: %s",
+  "gamerule.elytra_contrails:enable_trails": "Следы элитр у других игроков",
+  "gamerule.elytra_contrails:enable_twirls": "Вращения игроков в полёте",
+  "gamerule.category.elytra_contrails:rules": "Elytra Contrails"
 }

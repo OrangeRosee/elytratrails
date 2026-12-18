@@ -3,7 +3,7 @@
 
 //! The server's half (the original's `RegisterPackets.initServer` and `ServerPlayerConfigStore`):
 //! it keeps each player's trail settings and passes them, and their twirls, on to every client.
-//! The game rules `elytratrails:enable_trails` and `elytratrails:enable_twirls` turn that off.
+//! The game rules `elytra_contrails:enable_trails` and `elytra_contrails:enable_twirls` turn that off.
 
 use crate::{ConfigDown, ConfigUp, Forget, Shared, TrailsStatus, TwirlDown, TwirlUp, VarInt};
 use mod_api::*;
@@ -104,7 +104,7 @@ pub fn logged_out(shared: &Shared, host: &mut dyn ServerHost, player: u128) {
 
 /// The trails rule changed: every client is told (`GameRuleEvents.changeCallback`).
 pub fn rule_changed(shared: &Shared, host: &mut dyn ServerHost, event: &mut GameRuleChangedEvent<'_>) {
-    if event.rule != "elytratrails:enable_trails" {
+    if event.rule != "elytra_contrails:enable_trails" {
         return;
     }
     let GameRuleValue::Bool(enabled) = event.value else {

@@ -43,7 +43,7 @@ pub fn register_keys(r: &mut dyn Registrar) {
 
 fn pipeline_id(texture: usize) -> Option<Identifier> {
     let name = TEXTURES.get(texture)?;
-    let id = if name.is_empty() { "elytratrails:trail".to_owned() } else { format!("elytratrails:trail_{name}") };
+    let id = if name.is_empty() { "elytra_contrails:trail".to_owned() } else { format!("elytra_contrails:trail_{name}") };
     Identifier::parse(&id).ok()
 }
 
@@ -53,14 +53,14 @@ pub fn register_pipelines(event: &mut RegisterRenderPipelinesEvent<'_>) {
             continue;
         };
         let pipeline = if name.is_empty() {
-            let Ok(shader) = Identifier::parse("elytratrails:trail") else {
+            let Ok(shader) = Identifier::parse("elytra_contrails:trail") else {
                 continue;
             };
             RenderPipeline::new(id, shader, PipelineBlend::Translucent, WorldDepth::Tested)
         } else {
             let (Ok(shader), Ok(sprite)) = (
-                Identifier::parse("elytratrails:trail_textured"),
-                Identifier::parse(&format!("elytratrails:item/trail_{name}")),
+                Identifier::parse("elytra_contrails:trail_textured"),
+                Identifier::parse(&format!("elytra_contrails:item/trail_{name}")),
             ) else {
                 continue;
             };
@@ -528,7 +528,7 @@ pub fn tick(shared: &Shared, host: &mut dyn ClientHost) {
         let mut style = TextStyle::default();
         style.color = Some(if on == "ON" { "green".into() } else { "red".into() });
         let status = Text::literal(on).with_style(style);
-        let _ = host.show_action_bar(Text::translate("elytratrails.toggled", vec![status]));
+        let _ = host.show_action_bar(Text::translate("elytra_contrails.toggled", vec![status]));
     }
     if let Some(config) = send_config
         && let Some(token) = shared.net.config_up.get()
